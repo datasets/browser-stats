@@ -1,6 +1,6 @@
 {
   "name": "browser-stats",
-  "title": "Web Browser Usage Statistics",
+  "title": "Web Browser Usage of W3Schools Visitors",
   "licenses": [
     {
       "id": "odc-pddl",
@@ -9,10 +9,12 @@
       "url": "http://opendatacommons.org/licenses/pddl/1.0/"
     }
   ],
-  "sources": [{
-    "title": "W3 Schools",
-    "web": "http://www.w3schools.com/browsers/browsers_stats.asp"
-  }],
+  "sources": [
+    {
+      "title": "W3 Schools",
+      "web": "http://www.w3schools.com/browsers/browsers_stats.asp"
+    }
+  ],
   "resources": [
     {
       "name": "data",
@@ -133,14 +135,104 @@
   ],
   "views": [
     {
-      "resources": ["data"],
-      "name": "Browser Stats",
-      "specType": "simple",
+      "name": "chrome-overtook-ie",
+      "title": "Chrome overtook Internet Explorer and Firefox among W3Schools visitors in 2012",
+      "description": "Share of visits to W3Schools by browser, per cent. Safari and Opera stayed under 5% throughout.",
+      "resourceName": "data",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "Date",
-        "series": [ "Chrome", "Internet Explorer", "Firefox", "Safari", "Opera" ]
+        "dateFields": [
+          "Date"
+        ],
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Share of visits (%)",
+          "domain": [
+            0,
+            100
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "Internet Explorer",
+            "filter": "Internet Explorer",
+            "stroke": "#8b929d",
+            "tip": true
+          },
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "Firefox",
+            "filter": "Firefox",
+            "stroke": "#c4c8ce",
+            "tip": true
+          },
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "Chrome",
+            "filter": "Chrome",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "2003-03",
+                "v": 88,
+                "label": "Internet Explorer"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "start",
+            "dy": -10,
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "2009-07",
+                "v": 47.9,
+                "label": "Firefox"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "middle",
+            "dy": -10,
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "2016-05",
+                "v": 71.4,
+                "label": "Chrome"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dy": -12,
+            "fontSize": 11
+          }
+        ]
       }
     }
-  ]
+  ],
+  "description": "Internet Explorer fell from almost 9 in 10 visits to W3Schools in 2003 to about 6% in 2016, while Chrome rose from nothing to 7 in 10. Monthly browser shares of visitors to the W3Schools web-developer site, 2002 to 2016."
 }

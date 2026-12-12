@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/browser-stats"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Web browser usage statistics over time. 
+Internet Explorer fell from almost 9 in 10 visits to W3Schools in 2003 to about 6% in 2016, while Chrome rose from nothing to 7 in 10. Monthly browser shares of visitors to the W3Schools web-developer site, 2002 to 2016.
 
 ## Data
 
