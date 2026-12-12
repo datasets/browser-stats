@@ -137,101 +137,105 @@
     {
       "name": "chrome-overtook-ie",
       "title": "Chrome overtook Internet Explorer and Firefox among W3Schools visitors in 2012",
-      "description": "Share of visits to W3Schools by browser, per cent. Safari and Opera stayed under 5% throughout.",
-      "resourceName": "data",
-      "specType": "plot",
+      "description": "Share of visits to W3Schools by browser. Safari and Opera stayed under 5% throughout.",
+      "specType": "vega-lite",
       "spec": {
-        "dateFields": [
-          "Date"
-        ],
-        "height": 400,
-        "marginLeft": 48,
-        "x": {
-          "label": null
-        },
-        "y": {
-          "grid": true,
-          "label": "Share of visits (%)",
-          "domain": [
-            0,
-            100
-          ]
-        },
-        "marks": [
+        "width": "container",
+        "height": 380,
+        "transform": [
           {
-            "type": "line",
-            "x": "Date",
-            "y": "Internet Explorer",
-            "filter": "Internet Explorer",
-            "stroke": "#8b929d",
-            "tip": true
-          },
-          {
-            "type": "line",
-            "x": "Date",
-            "y": "Firefox",
-            "filter": "Firefox",
-            "stroke": "#c4c8ce",
-            "tip": true
-          },
-          {
-            "type": "line",
-            "x": "Date",
-            "y": "Chrome",
-            "filter": "Chrome",
-            "stroke": "#111827",
-            "tip": true
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "Date": "2003-03",
-                "v": 88,
-                "label": "Internet Explorer"
-              }
+            "fold": [
+              "Chrome",
+              "Firefox",
+              "Internet Explorer"
             ],
-            "x": "Date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "start",
-            "dy": -10,
-            "fontSize": 11
+            "as": [
+              "browser",
+              "share_raw"
+            ]
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "Date": "2009-07",
-                "v": 47.9,
-                "label": "Firefox"
-              }
-            ],
-            "x": "Date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "middle",
-            "dy": -10,
-            "fontSize": 11
+            "calculate": "toNumber(datum.share_raw)",
+            "as": "share"
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "Date": "2016-05",
-                "v": 71.4,
-                "label": "Chrome"
-              }
-            ],
-            "x": "Date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "end",
-            "dy": -12,
-            "fontSize": 11
+            "filter": "isValid(datum.share_raw) && datum.share_raw !== '' && datum.share > 0"
+          },
+          {
+            "calculate": "toDate(datum.Date + '-01')",
+            "as": "month"
           }
-        ]
-      }
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Share of visits (%)"
+            }
+          },
+          "color": {
+            "field": "browser",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Chrome",
+                "Internet Explorer",
+                "Firefox"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#c4c8ce"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "month",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "browser",
+              "type": "nominal",
+              "title": "Browser"
+            },
+            {
+              "field": "share",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Share of visits (%)"
+            }
+          ]
+        }
+      },
+      "resources": [
+        "data"
+      ]
     }
   ],
   "description": "Internet Explorer fell from almost 9 in 10 visits to W3Schools in 2003 to about 6% in 2016, while Chrome rose from nothing to 7 in 10. Monthly browser shares of visitors to the W3Schools web-developer site, 2002 to 2016."
