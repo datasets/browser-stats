@@ -1,21 +1,72 @@
 {
   "name": "browser-stats",
-  "title": "Web Browser Usage of W3Schools Visitors",
+  "title": "Web Browser Market Share since 2002",
   "licenses": [
     {
-      "id": "odc-pddl",
-      "name": "Public Domain Dedication and License",
-      "version": "1.0",
-      "url": "http://opendatacommons.org/licenses/pddl/1.0/"
+      "name": "CC-BY-SA-3.0",
+      "title": "Creative Commons Attribution-ShareAlike 3.0 Unported, as stated by StatCounter Global Stats; credit StatCounter with a link",
+      "path": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "name": "other-pd",
+      "title": "W3Schools statistics: no licence stated; labelled public domain by the original maintainers (Open Data Commons PDDL)",
+      "path": "https://opendatacommons.org/licenses/pddl/1.0/"
     }
   ],
   "sources": [
     {
-      "title": "W3 Schools",
-      "web": "http://www.w3schools.com/browsers/browsers_stats.asp"
+      "title": "StatCounter Global Stats, Browser Market Share Worldwide (monthly, all platforms)",
+      "path": "https://gs.statcounter.com/browser-market-share"
+    },
+    {
+      "title": "W3Schools Browser Statistics (archived; no longer published)",
+      "path": "http://www.w3schools.com/browsers/browsers_stats.asp"
     }
   ],
   "resources": [
+    {
+      "name": "statcounter-browser-share",
+      "path": "data/statcounter-browser-share.csv",
+      "title": "Worldwide browser market share by month since 2009 (StatCounter, all platforms)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "CC-BY-SA-3.0",
+          "title": "Creative Commons Attribution-ShareAlike 3.0 Unported, as stated by StatCounter Global Stats; credit StatCounter with a link",
+          "path": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "string",
+            "description": "Month, YYYY-MM."
+          },
+          {
+            "name": "browser",
+            "type": "string",
+            "description": "Browser, as StatCounter names it (Edge Legacy is the pre-2020 Edge; Other is everything else)."
+          },
+          {
+            "name": "share_pct",
+            "type": "number",
+            "description": "Share of page views worldwide on all platforms (desktop, mobile, tablet, console), %."
+          },
+          {
+            "name": "major",
+            "type": "boolean",
+            "description": "True for the five browsers drawn in the chart (Chrome, Safari, Edge, Firefox, Internet Explorer)."
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "browser"
+        ]
+      }
+    },
     {
       "name": "data",
       "path": "data.csv",
@@ -24,67 +75,65 @@
       "schema": {
         "fields": [
           {
-            "id": "Date",
-            "description": "",
-            "format": "yyyy-mm",
-            "type": "date"
+            "description": "Month, YYYY-MM (W3Schools published some months only).",
+            "type": "string",
+            "name": "Date"
           },
           {
-            "id": "AOL",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from AOL, %.",
+            "type": "number",
+            "name": "AOL"
           },
           {
-            "id": "Chrome",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Chrome, %.",
+            "type": "number",
+            "name": "Chrome"
           },
           {
-            "id": "Firefox",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Firefox, %.",
+            "type": "number",
+            "name": "Firefox"
           },
           {
-            "id": "Internet Explorer",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Internet Explorer, %.",
+            "type": "number",
+            "name": "Internet Explorer"
           },
           {
-            "id": "Moz-All",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Moz-All, %.",
+            "type": "number",
+            "name": "Moz-All"
           },
           {
-            "id": "Mozilla",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Mozilla, %.",
+            "type": "number",
+            "name": "Mozilla"
           },
           {
-            "id": "Netscape",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Netscape, %.",
+            "type": "number",
+            "name": "Netscape"
           },
           {
-            "id": "Opera",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Opera, %.",
+            "type": "number",
+            "name": "Opera"
           },
           {
-            "id": "Safari",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Safari, %.",
+            "type": "number",
+            "name": "Safari"
           }
         ]
-      }
+      },
+      "title": "W3Schools visitors by browser, 2002-2016 (all browsers recorded)",
+      "licenses": [
+        {
+          "name": "other-pd",
+          "title": "W3Schools statistics: no licence stated; labelled public domain by the original maintainers (Open Data Commons PDDL)",
+          "path": "https://opendatacommons.org/licenses/pddl/1.0/"
+        }
+      ]
     },
     {
       "name": "data-extant.csv",
@@ -94,49 +143,101 @@
       "schema": {
         "fields": [
           {
-            "id": "Date",
-            "description": "",
-            "format": "yyyy-mm",
-            "type": "date"
+            "description": "Month, YYYY-MM (W3Schools published some months only).",
+            "type": "string",
+            "name": "Date"
           },
           {
-            "id": "Chrome",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Chrome, %.",
+            "type": "number",
+            "name": "Chrome"
           },
           {
-            "id": "Firefox",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Firefox, %.",
+            "type": "number",
+            "name": "Firefox"
           },
           {
-            "id": "Internet Explorer",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Internet Explorer, %.",
+            "type": "number",
+            "name": "Internet Explorer"
           },
           {
-            "id": "Opera",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Opera, %.",
+            "type": "number",
+            "name": "Opera"
           },
           {
-            "id": "Safari",
-            "description": "",
-            "format": "percent",
-            "type": "number"
+            "description": "Share of visits to W3Schools from Safari, %.",
+            "type": "number",
+            "name": "Safari"
           }
         ]
-      }
+      },
+      "title": "W3Schools visitors by browser, 2002-2016 (browsers still in use)",
+      "licenses": [
+        {
+          "name": "other-pd",
+          "title": "W3Schools statistics: no licence stated; labelled public domain by the original maintainers (Open Data Commons PDDL)",
+          "path": "https://opendatacommons.org/licenses/pddl/1.0/"
+        }
+      ]
     }
   ],
   "views": [
     {
+      "name": "browser-share-worldwide",
+      "title": "Chrome is used for about 70% of web browsing worldwide; Internet Explorer has vanished",
+      "description": "Share of page views worldwide by browser, all platforms, monthly since January 2009 (StatCounter Global Stats).",
+      "resourceName": "statcounter-browser-share",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 45,
+        "dateFields": [
+          "date"
+        ],
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Share of page views worldwide (%)",
+          "domain": [
+            0,
+            80
+          ]
+        },
+        "color": {
+          "legend": true,
+          "range": [
+            "#1d4ed8",
+            "#0d9488",
+            "#ea580c",
+            "#a855f7",
+            "#6b7280"
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "share_pct",
+            "stroke": "browser",
+            "strokeWidth": 2,
+            "filter": [
+              {
+                "field": "major",
+                "eq": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "chrome-overtook-ie",
-      "title": "Chrome overtook Internet Explorer and Firefox among W3Schools visitors in 2012",
+      "title": "Chrome overtook Internet Explorer and Firefox among W3Schools visitors in 2011-12",
       "description": "Share of visits to W3Schools by browser. Safari and Opera stayed under 5% throughout.",
       "specType": "vega-lite",
       "spec": {
@@ -238,5 +339,37 @@
       ]
     }
   ],
-  "description": "Internet Explorer fell from almost 9 in 10 visits to W3Schools in 2003 to about 6% in 2016, while Chrome rose from nothing to 7 in 10. Monthly browser shares of visitors to the W3Schools web-developer site, 2002 to 2016."
+  "description": "Chrome is used for about 70% of web browsing worldwide, and Internet Explorer, which had 65% in January 2009, has all but vanished. Monthly worldwide browser market share on all platforms since 2009 from StatCounter Global Stats, plus browser shares of visitors to the W3Schools web-developer site from 2002 to 2016.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "browser market share",
+    "Chrome market share",
+    "web browser usage statistics",
+    "StatCounter browser data",
+    "Internet Explorer decline",
+    "Safari market share",
+    "Edge market share",
+    "Firefox market share history",
+    "browser wars data",
+    "W3Schools browser statistics"
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "statcounter-browser-share": {
+          "key": [
+            "date",
+            "browser"
+          ],
+          "maxKeyLoss": 0,
+          "minRows": 9000
+        }
+      }
+    }
+  }
 }

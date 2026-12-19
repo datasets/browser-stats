@@ -1,0 +1,3 @@
+{
+  "contentExclude": ["archive", "scripts", ".github", "FACT.md"]
+}
